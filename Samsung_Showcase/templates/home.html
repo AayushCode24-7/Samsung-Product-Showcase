@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {% load static %}
-    <link rel="stylesheet" href="{% static 'css/styles.css' %}?v=3">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}?v=10">
     <title>Samsung Product Page </title>
 </head>
 <body>
@@ -22,10 +22,7 @@
                 <a class="offer-link" href="{% url 'products' %}">Shop all products <span>→</span></a>
             </div>
         </div>
-        <div class="image-placeholder offer-hero-image" role="img" aria-label="Black Friday hero image placeholder">
-            <span>Hero image</span>
-            <small>Desktop · 1440 × 640</small>
-        </div>
+        <img class="offer-hero-image" src="{% static 'images/bf-hero.webp' %}" alt="Samsung phones, a TV and a washer for Black Friday">
     </section>
 
     <section class="offer-promo-grid">
@@ -35,7 +32,7 @@
                 <h2>Get rewards for buying from Samsung</h2>
                 <a href="{% url 'about' %}">Learn more <span>→</span></a>
             </div>
-            <div class="image-placeholder promo-image" role="img" aria-label="Rewards promotion image placeholder"><span>Image</span></div>
+            <img class="promo-image" src="{% static 'images/explore-rewards.webp' %}" alt="Samsung rewards gift box">
         </article>
         <article>
             <div class="promo-copy">
@@ -43,7 +40,7 @@
                 <h2>Trade in and upgrade for less</h2>
                 <a href="{% url 'products' %}">Explore upgrades <span>→</span></a>
             </div>
-            <div class="image-placeholder promo-image" role="img" aria-label="Trade-in promotion image placeholder"><span>Image</span></div>
+            <img class="promo-image" src="{% static 'images/explore-switch-to-galaxy.webp' %}" alt="Transferring data to a new Galaxy phone">
         </article>
     </section>
 
@@ -69,9 +66,13 @@
                     <span>0{{ forloop.counter }}</span><small>Trending</small>
                 </div>
                 
-                <div class="image-placeholder product-image" role="img" aria-label="{{ product.name }} image placeholder">
+                {% if product.image %}
+                <div class="product-image has-photo"><img src="{% static product.image %}" alt="{{ product.name }}"></div>
+                {% else %}
+                <div class="image-placeholder product-image" role="img" aria-label="{{ product.name }}">
                     <span>{{ product.icon }}</span>
                 </div>
+                {% endif %}
 
                 <p class="ranking-category">{{ product.category }}</p>
                 <h3>{{ product.name }}</h3>
@@ -97,7 +98,7 @@
         </nav>
         <div class="upgrade-grid">
             <article>
-                <div class="image-placeholder upgrade-image" role="img" aria-label="Mobile upgrade image placeholder"><span>Mobile upgrade image</span></div>
+                <img class="upgrade-image" src="{% static 'images/bf-foldable.webp' %}" alt="Galaxy foldable held in hand" style="object-position: 72% center">
                 <div class="upgrade-copy">
                     <p>Big-screen content, anywhere you go</p>
                     <h3>Galaxy foldable</h3>
@@ -106,7 +107,7 @@
                 </div>
             </article>
             <article>
-                <div class="image-placeholder upgrade-image" role="img" aria-label="Wearable upgrade image placeholder"><span>Wearable image</span></div>
+                <img class="upgrade-image contain" src="{% static 'images/product-watch9.webp' %}" alt="Galaxy Watch9">
                 <div class="upgrade-copy">
                     <p>Track more. Understand more.</p>
                     <h3>Galaxy Watch</h3>
@@ -124,14 +125,23 @@
         </div>
         <div class="bundle-grid">
             <article>
-                <div class="image-placeholder bundle-image" role="img" aria-label="Phone and earbuds bundle image placeholder"><span>Phone + Buds</span></div>
+                <img class="bundle-image" src="{% static 'images/bf-mobile.webp' %}" alt="Person using a Galaxy phone" style="object-position: right center">
                 <div class="bundle-copy"><h3>Privacy screen. Pro-level sound.</h3><p>Get both when you bundle a Galaxy phone and Galaxy Buds.</p><a class="button button-dark" href="{% url 'products' %}">Shop bundles</a></div>
             </article>
             <article>
-                <div class="image-placeholder bundle-image" role="img" aria-label="TV and sound device bundle image placeholder"><span>TV + Soundbar</span></div>
+                <img class="bundle-image" src="{% static 'images/bf-tv.webp' %}" alt="Samsung TV with soundbar" style="object-position: right center">
                 <div class="bundle-copy"><h3>Cinematic sound. Artful picture.</h3><p>Create a complete entertainment experience.</p><a class="button button-dark" href="{% url 'products' %}?category=TV%20%26%20AV">Shop bundles</a></div>
             </article>
         </div>
+    </section>
+
+    <section class="category-banner">
+        <div class="category-banner-copy">
+            <p class="offer-kicker">APPLIANCES</p>
+            <h2>Bespoke AI, beautifully done</h2>
+            <a href="{% url 'products' %}?category=Appliances">Explore appliances <span>→</span></a>
+        </div>
+        <img src="{% static 'images/bf-appliance.webp' %}" alt="Bespoke AI washing machine">
     </section>
 
     <section class="savings-section">
@@ -152,12 +162,26 @@
             <p class="offer-kicker">SHOP DIRECT</p>
             <h2>Get more from Samsung</h2>
         </div>
+        <img class="bnpl-banner" src="{% static 'images/bf-bnpl.webp' %}" alt="Buy now, pay later offers">
         <div class="benefits-grid">
             <article><strong>Flexible finance</strong><p>Spread the cost over convenient monthly payments.</p><a href="{% url 'about' %}">Learn more</a></article>
             <article><strong>Samsung rewards</strong><p>Earn rewards points on eligible purchases.</p><a href="{% url 'about' %}">Learn more</a></article>
             <article><strong>Samsung Care+</strong><p>Explore protection and certified repair options.</p><a href="{% url 'about' %}">Learn more</a></article>
             <article><strong>Free delivery</strong><p>Sign in for convenient delivery and installation.</p><a href="{% url 'about' %}">Learn more</a></article>
         </div>
+    </section>
+
+    <section class="offer-section explore-section">
+        <div class="offer-section-heading"><p class="offer-kicker">EXPLORE GALAXY</p><h2>Discover more</h2></div>
+        <div class="explore-grid">
+            <a href="{% url 'about' %}"><img src="{% static 'images/explore-one-ui.webp' %}" alt="One UI"><span>One UI</span></a>
+            <a href="{% url 'about' %}"><img src="{% static 'images/explore-smart-switch.webp' %}" alt="Smart Switch QR code screen"><span>Smart Switch</span></a>
+            <a href="{% url 'about' %}"><img src="{% static 'images/explore-unpacked-replay.webp' %}" alt="Unpacked replay"><span>Unpacked replay</span></a>
+        </div>
+    </section>
+
+    <section class="strip-banner">
+        <img src="{% static 'images/bf-strip.webp' %}" alt="Samsung TVs, appliances and monitors lineup">
     </section>
 
     <section class="faq-section">

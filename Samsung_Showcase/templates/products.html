@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}Products — Samsung Showcase{% endblock %}
 {% block content %}
 <section class="page-hero compact">
@@ -15,7 +16,7 @@
     <div class="product-grid catalog">
         {% for product in items %}
         <article class="product-card">
-            <div class="product-art" style="--accent: {{ product.accent }}"><span class="product-monogram">{{ product.icon }}</span></div>
+            <div class="product-art{% if product.image %} has-photo{% endif %}" style="--accent: {{ product.accent }}">{% if product.image %}<img src="{% static product.image %}" alt="{{ product.name }}">{% else %}<span class="product-monogram">{{ product.icon }}</span>{% endif %}</div>
             <p class="card-category">{{ product.category }}</p>
             <h3>{{ product.name }}</h3>
             <p>{{ product.tagline }}</p>

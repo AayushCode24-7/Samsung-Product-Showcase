@@ -1,8 +1,9 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}{{ product.name }} — Samsung Showcase{% endblock %}
 {% block content %}
 <section class="detail-layout">
-    <div class="detail-art" style="--accent: {{ product.accent }}"><span>{{ product.icon }}</span></div>
+    <div class="detail-art{% if product.image %} has-photo{% endif %}" style="--accent: {{ product.accent }}">{% if product.image %}<img src="{% static product.image %}" alt="{{ product.name }}">{% else %}<span>{{ product.icon }}</span>{% endif %}</div>
     <div class="detail-copy">
         <p class="eyebrow">{{ product.category }}</p>
         <h1>{{ product.name }}</h1>

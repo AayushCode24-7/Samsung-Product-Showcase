@@ -7,23 +7,41 @@ from django.shortcuts import redirect, render
 
 
 PRODUCTS = {
+    "galaxy-z-fold8-ultra": {
+        "name": "Galaxy Z Fold8 Ultra", "category": "Phones", "price": "₹174,999",
+        "tagline": "Thin. Powerful. Transformative.",
+        "description": "Unfold a cinematic screen and a laptop-like workspace in a remarkably slim foldable design made for multitasking.",
+        "accent": "#b4a0db", "icon": "Z", "image": "images/product-fold8-ultra.webp",
+    },
+    "galaxy-buds4": {
+        "name": "Galaxy Buds4", "category": "Audio", "price": "Coming soon",
+        "tagline": "Sound that moves with you.",
+        "description": "Compact true wireless earbuds designed to pair seamlessly with your Galaxy devices.",
+        "accent": "#3a3d45", "icon": "B", "image": "images/product-buds4.webp",
+    },
+    "galaxy-watch-ultra-2": {
+        "name": "Galaxy Watch Ultra 2", "category": "Wearables", "price": "Coming soon",
+        "tagline": "Built for the extraordinary.",
+        "description": "A rugged, premium smartwatch made for adventure, with advanced fitness tracking and all-day wellness insights.",
+        "accent": "#4a5a4a", "icon": "U", "image": "images/product-watch-ultra2.webp",
+    },
+    "galaxy-watch9": {
+        "name": "Galaxy Watch9", "category": "Wearables", "price": "₹29,999",
+        "tagline": "Know your health. Own your day.",
+        "description": "Stay connected and informed with an elegant smartwatch, advanced wellness insights, fitness tracking, and all-day battery life.",
+        "accent": "#83a5ba", "icon": "W", "image": "images/product-watch9.webp",
+    },
+    "galaxy-tab-s10-lite": {
+        "name": "Galaxy Tab S10 Lite", "category": "PC & Tablets", "price": "Coming soon",
+        "tagline": "Big screen. Light touch.",
+        "description": "A lightweight Galaxy tablet for entertainment, note-taking and everyday productivity.",
+        "accent": "#e08a7a", "icon": "T", "image": "images/product-tab-s10-lite.webp",
+    },
     "galaxy-s25-ultra": {
         "name": "Galaxy S25 Ultra", "category": "Phones", "price": "₹129,999",
         "tagline": "Galaxy AI. Built for the extraordinary.",
         "description": "A premium titanium-framed flagship with an advanced camera, the brilliant Dynamic AMOLED display, and powerful Galaxy AI experiences.",
         "accent": "#4b67c3", "icon": "S",
-    },
-    "galaxy-z-fold7": {
-        "name": "Galaxy Z Fold7", "category": "Phones", "price": "₹174,999",
-        "tagline": "Thin. Powerful. Transformative.",
-        "description": "Unfold a cinematic screen and a laptop-like workspace in a remarkably slim foldable design made for multitasking.",
-        "accent": "#b4a0db", "icon": "Z",
-    },
-    "galaxy-watch8": {
-        "name": "Galaxy Watch8", "category": "Wearables", "price": "₹29,999",
-        "tagline": "Know your health. Own your day.",
-        "description": "Stay connected and informed with an elegant smartwatch, advanced wellness insights, fitness tracking, and all-day battery life.",
-        "accent": "#83a5ba", "icon": "W",
     },
     "neo-qled-8k": {
         "name": "Neo QLED 8K", "category": "TV & AV", "price": "₹249,999",
