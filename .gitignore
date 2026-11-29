@@ -62,6 +62,11 @@ local_settings.py
 db.sqlite3
 db.sqlite3-journal
 
+# Django deployment files
+Samsung_Showcase/staticfiles/
+Samsung_Showcase/media/
+*.sqlite3
+
 # Flask stuff:
 instance/
 .webassets-cache
@@ -218,3 +223,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# macOS
+.DS_Store
+
+# Vercel
+.vercel/

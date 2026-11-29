@@ -41,25 +41,25 @@ PRODUCTS = {
         "name": "Galaxy S25 Ultra", "category": "Phones", "price": "₹129,999",
         "tagline": "Galaxy AI. Built for the extraordinary.",
         "description": "A premium titanium-framed flagship with an advanced camera, the brilliant Dynamic AMOLED display, and powerful Galaxy AI experiences.",
-        "accent": "#4b67c3", "icon": "S",
+        "accent": "#4b67c3", "icon": "S" , "image": "images/S25_Ultra.webp",
     },
     "neo-qled-8k": {
         "name": "Neo QLED 8K", "category": "TV & AV", "price": "₹249,999",
         "tagline": "Every detail, elevated.",
         "description": "Quantum Mini LEDs deliver intense contrast and detail in an immersive 8K display with intelligent upscaling.",
-        "accent": "#4d6e98", "icon": "8K",
+        "accent": "#4d6e98", "icon": "8K","image": "images/Neo_OLED.webp",
     },
     "galaxy-book4": {
         "name": "Galaxy Book4", "category": "PC & Tablets", "price": "₹89,990",
         "tagline": "Power meets portability.",
         "description": "A refined Windows laptop built for smooth productivity, vivid visuals, and seamless connection to the Galaxy ecosystem.",
-        "accent": "#aeb9c8", "icon": "B",
+        "accent": "#aeb9c8", "icon": "B", "image": "images/Galaxy_Book4.webp",
     },
     "bespoke-washing-machine": {
         "name": "Bespoke AI Washer", "category": "Appliances", "price": "₹54,990",
         "tagline": "Smarter laundry, beautifully done.",
         "description": "Personalise your laundry experience with intelligent fabric care, efficient cleaning, and a refined Bespoke finish.",
-        "accent": "#d6ccbc", "icon": "A",
+        "accent": "#d6ccbc", "icon": "A", "image": "images/bespoke-washing-machine.webp",
     },
 }
 
