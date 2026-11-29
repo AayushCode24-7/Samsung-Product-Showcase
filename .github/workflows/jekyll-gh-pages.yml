@@ -49,3 +49,11 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+name: Legacy Jekyll workflow
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
