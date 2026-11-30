@@ -1,81 +1,65 @@
-Samsung Product Showcase
-A multi-page Django web application showcasing Samsung products across categories such as smartphones, TVs and audio, and home appliances. The project demonstrates Django templates, URL routing, database-backed product pages, static assets, and user authentication.
+# Samsung Product Showcase
 
-Features
-Home page — Hero banner, featured categories, and highlighted products.
-Product catalog — Browse products and explore category options.
-Product details — View descriptions, specifications, pricing, and related items.
-User authentication — Sign up and log in with server-side validation and Django’s password hashing.
-Responsive styling — Custom CSS with Font Awesome icons.
-GitHub Pages deployment support — Includes a workflow and export script for the showcase deployment.
-Pages
-Page	Route	Description
-Home	/	Featured products, categories, and links into the catalog
-Products	/products/	Product catalog
-Product details	/product/<int:pk>/	Product information and related items
-Log in	/login/	User login form
-Sign up	/signup/	Account registration form
-Tech Stack
-Backend: Python, Django
-Frontend: HTML, CSS, JavaScript, Font Awesome
-Database: SQLite
-Deployment support: GitHub Actions and export_to_pages.py
-Getting Started
-Prerequisites
-Python 3
-pip
-Install and run locally
-Bash
+## Project Title
+Samsung Product Showcase Web Application
 
+## Project Objective
+Build a multi-page Django web application that demonstrates template inheritance, URL routing, view rendering, static asset handling, relational database models, and user authentication across a cohesive product showcase experience.
 
-git clone https://github.com/AayushCode24-7/Samsung-Product-Showcase.git
-cd Samsung-Product-Showcase
+## Website Theme / Reference
+Inspired by consumer electronics showcase storefronts, focusing on a **Samsung Product Showcase** featuring flagship devices across categories such as Smartphones, TV & Audio, and Home Appliances.
 
-python -m venv .venv
-source .venv/bin/activate
-On Windows, activate the virtual environment with:
+## Features and Page Descriptions
+1. **Home Page (`/`):** Hero showcase banner, featured product categories, and highlighted products with direct navigation to the catalog and product details.
+2. **Products Page (`/products/`):** Full product catalog with category filtering and links to individual product detail views.
+3. **Product Detail Page (`/product/<int:pk>/`):** Displays product specifications, pricing, description, related items, and navigation back to the catalog or home page.
+4. **Login Page (`/login/`):** Username/email and password form with CSRF protection, server-side validation, status messages, and links to Sign Up and Home.
+5. **Sign Up Page (`/signup/`):** User registration form with required field validation, password confirmation matching, hashed password storage via Django authentication, and links to Login and Home.
 
-Powershell
+## Navigation Flow
+- **Home (`/`)** → click category card, hero CTA, or header link → **Products (`/products/`)**
+- **Home (`/`)** or **Products (`/products/`)** → click a product card → **Product Detail (`/product/<pk>/`)**
+- **Header / Auth links** → **Login (`/login/`)** ↔ **Sign Up (`/signup/`)**
+- **Logo / Home link** on any page → returns to **Home (`/`)**
 
+## Technologies Used
+- **Backend:** Python, Django
+- **Frontend:** HTML5, CSS3, FontAwesome
+- **Database:** SQLite (`db.sqlite3`)
 
-.venv\Scripts\Activate.ps1
-Install the project dependencies:
-
-Bash
-
-
-pip install -r requirements.txt
-Apply database migrations and start the development server:
-
-Bash
-
-
-python manage.py migrate
-python manage.py runserver
-Open http://127.0.0.1:8000/ in your browser.
-
-Project Structure
-Text
-
-
+## Project Structure
+```text
 Samsung-Product-Showcase/
-├── Samsung_Showcase/
-│   ├── manage.py
-│   ├── Samsung_Showcase/    # Django project settings and URL configuration
-│   └── Samsung_App/         # App code, templates, and static assets
-├── .github/workflows/       # Deployment workflow
-├── docs/                    # Project documentation
-├── requirements.txt
-├── export_to_pages.py
-└── README.md
-Authentication
-The sign-up and login pages use Django authentication. Registration validates required fields and password confirmation; passwords are stored using Django’s built-in password hashing.
-
-Deployment
-The repository includes a GitHub Actions workflow and export_to_pages.py for GitHub Pages deployment. GitHub Pages serves static files and does not run Django, so the deployed showcase may not support server-side features such as database-backed product pages or authentication.
-
-Contributing
-Contributions are welcome. Fork the repository, create a branch for your change, and open a pull request with a concise description of what you updated.
-
-License
-See the LICENSE file for licensing details.
+├── .venv/
+├── .gitignore
+├── LICENSE
+├── README.md
+└── Samsung_Showcase/
+    ├── manage.py
+    ├── Samsung_Showcase/
+    │   ├── __init__.py
+    │   ├── asgi.py
+    │   ├── settings.py
+    │   ├── urls.py
+    │   └── wsgi.py
+    └── Samsung_App/
+        ├── __init__.py
+        ├── admin.py
+        ├── apps.py
+        ├── models.py
+        ├── forms.py
+        ├── views.py
+        ├── urls.py
+        ├── migrations/
+        ├── templates/
+        │   └── Samsung_App/
+        │       ├── base.html
+        │       ├── home.html
+        │       ├── products.html
+        │       ├── product_detail.html
+        │       ├── login.html
+        │       └── signup.html
+        └── static/
+            └── Samsung_App/
+                └── css/
+                    └── style.css
